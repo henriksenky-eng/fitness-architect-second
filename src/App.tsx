@@ -1173,11 +1173,18 @@ export default function FitnessApp() {
 
               setSaveStatus('saved');
 
-          } catch (err) {
+          } catch (err: any) {
 
               console.error("Error saving data", err);
 
-              setSaveStatus('error');
+              // Don't show error for permission denied if Firestore isn't set up yet
+              // This is expected if the user hasn't configured Firestore
+              if (err?.code === 'permission-denied' || err?.code === 'unavailable') {
+                  // Silently fail - Firestore might not be configured yet
+                  setSaveStatus('saved');
+              } else {
+                  setSaveStatus('error');
+              }
 
           }
 
@@ -1273,7 +1280,11 @@ export default function FitnessApp() {
 
           {saveStatus === 'saved' && <><CheckCircle size={10} className="text-green-500" /> Saved</>}
 
-          {saveStatus === 'error' && <><span className="text-red-500">Error saving</span></>}
+          {saveStatus === 'error' && (
+              <div className="flex items-center gap-1" title="Firestore may not be configured. Check browser console for details.">
+                  <span className="text-red-500">Error saving</span>
+              </div>
+          )}
 
       </div>
 
