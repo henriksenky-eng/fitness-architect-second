@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-import { Activity, Dumbbell, Clock, Calendar, ChevronRight, RotateCcw, Flame, Trophy, Info, HeartPulse, MessageCircle, Send, Bot, User, Sparkles, Image as ImageIcon, Paperclip, X, PlayCircle, ExternalLink, Youtube, Cloud, CheckCircle } from 'lucide-react';
+import { Activity, Dumbbell, Calendar, ChevronRight, RotateCcw, Flame, Trophy, Info, HeartPulse, MessageCircle, Send, Bot, User, Sparkles, Paperclip, X, PlayCircle, ExternalLink, Youtube, CheckCircle } from 'lucide-react';
 
 import { initializeApp } from 'firebase/app';
 
 import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
 
-import { getFirestore, doc, setDoc, getDoc, collection } from 'firebase/firestore';
+import { getFirestore, doc, setDoc, getDoc } from 'firebase/firestore';
 
 
 
@@ -417,7 +417,7 @@ const generateManualPlan = (profile: UserProfile): WorkoutDay[] => {
 
 
 
-      dayExercises = mix.map((name, idx) => ({
+      dayExercises = mix.map((name) => ({
 
         name,
 
